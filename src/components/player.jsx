@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, memo } from "react";
+import PropTypes from 'prop-types';
 
-export default function Player({name,symbol,isActive,onChangeName}) {
+const Player = memo(function Player({ name, symbol, isActive, onChangeName }) {
     const [names,setNames] = useState(name);
     const [isEditing,setIsEditing] = useState(false);
 
@@ -30,4 +31,13 @@ export default function Player({name,symbol,isActive,onChangeName}) {
           
         </div>
     );
-}
+});
+
+Player.propTypes = {
+    name: PropTypes.string.isRequired,
+    symbol: PropTypes.string.isRequired,
+    isActive: PropTypes.bool.isRequired,
+    onChangeName: PropTypes.func.isRequired
+};
+
+export default Player;
